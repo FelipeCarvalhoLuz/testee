@@ -1,86 +1,68 @@
-# Sistema de Gerenciamento de Tarefas Kanban
+primeiro acesso
 
-Sistema simples para organizar tarefas no estilo quadro Kanban.
+abra o sistema no navegador
+clique em cadastrar
+preencha seu nome email e senha
+clique em cadastrar
 
-## Como Instalar
+fazer login
 
-1. Abra o XAMPP e inicie o Apache e MySQL
+na pagina inicial clique em login
+digite seu email e senha
+clique em entrar
 
-2. Acesse http://localhost/phpmyadmin
+cadastrar uma tarefa
 
-3. Crie um banco de dados chamado `gerenciamento_tarefas`
+apos fazer login clique em nova tarefa
+escreva a descricao da tarefa
+digite o nome do setor
+escolha a prioridade baixa media ou alta
+clique em cadastrar
 
-4. Importe o arquivo `database.sql` que esta na pasta do projeto
+ver suas tarefas
 
-5. Acesse o sistema em: http://localhost/duncker/testee
+clique em gerenciar tarefas
+voce vera 3 colunas
+a fazer tarefas que ainda nao comecaram
+fazendo tarefas em andamento
+pronto tarefas concluidas
 
-## Como Usar
+mudar o status de uma tarefa
 
-### Primeiro Acesso
+na tarefa clique no menu de status
+escolha o novo status
+confirme a alteracao
+a tarefa vai aparecer na coluna correta
 
-1. Abra o sistema no navegador
-2. Clique em "cadastrar"
-3. Preencha seu nome, email e senha
-4. Clique em "cadastrar"
+editar uma tarefa
 
-### Fazer Login
+na tarefa clique em editar
+altere o que quiser
+clique em atualizar
 
-1. Na pagina inicial clique em "login"
-2. Digite seu email e senha
-3. Clique em "entrar"
+excluir uma tarefa
 
-### Cadastrar uma Tarefa
+na tarefa clique em excluir
+confirme a exclusao
 
-1. Apos fazer login, clique em "nova tarefa"
-2. Escreva a descricao da tarefa
-3. Digite o nome do setor
-4. Escolha a prioridade: baixa, media ou alta
-5. Clique em "cadastrar"
+cadastrar outro usuario
 
-### Ver suas Tarefas
+quando estiver logado clique em cadastrar usuario
+preencha os dados do novo usuario
+clique em cadastrar
 
-1. Clique em "gerenciar tarefas"
-2. Voce vera 3 colunas:
-   - a fazer: tarefas que ainda nao comecaram
-   - fazendo: tarefas em andamento
-   - pronto: tarefas concluidas
+sair do sistema
 
-### Mudar o Status de uma Tarefa
+clique no botao sair no canto superior direito
 
-1. Na tarefa, clique no menu de status
-2. Escolha o novo status
-3. Confirme a alteracao
-4. A tarefa vai aparecer na coluna correta
+cores das prioridades
 
-### Editar uma Tarefa
+verde prioridade baixa
+amarelo prioridade media
+vermelho prioridade alta
 
-1. Na tarefa, clique em "editar"
-2. Altere o que quiser
-3. Clique em "atualizar"
+observacoes
 
-### Excluir uma Tarefa
-
-1. Na tarefa, clique em "excluir"
-2. Confirme a exclusao
-
-### Cadastrar Outro Usuario
-
-1. Quando estiver logado, clique em "cadastrar usuario"
-2. Preencha os dados do novo usuario
-3. Clique em "cadastrar"
-
-### Sair do Sistema
-
-1. Clique no botao "sair" no canto superior direito
-
-## Cores das Prioridades
-
-- Verde: prioridade baixa
-- Amarelo: prioridade media
-- Vermelho: prioridade alta
-
-## Observacoes
-
-- Cada usuario so ve suas proprias tarefas
-- E necessario estar logado para usar o sistema
-- As senhas sao criptografadas para seguranca
+cada usuario so ve suas proprias tarefas
+e necessario estar logado para usar o sistema
+as senhas sao criptografadas para seguranca
