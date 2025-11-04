@@ -1,213 +1,86 @@
 # Sistema de Gerenciamento de Tarefas Kanban
 
-Sistema web para gerenciamento de tarefas no formato Kanban desenvolvido em PHP com MySQL.
+Sistema simples para organizar tarefas no estilo quadro Kanban.
 
-## Funcionalidades
+## Como Instalar
 
-- Cadastro de usuarios com senha criptografada
-- Sistema de login e sessao
-- Cadastro de tarefas vinculadas ao usuario
-- Gerenciamento de tarefas em quadro Kanban com 3 colunas
-- Edicao e exclusao de tarefas
-- Alteracao de status das tarefas
-- Sistema de prioridades
-- Integracao com API externa para exibicao de frases
+1. Abra o XAMPP e inicie o Apache e MySQL
 
-## Tecnologias Utilizadas
+2. Acesse http://localhost/phpmyadmin
 
-- PHP
-- MySQL com PDO
-- HTML5
-- CSS3
-- API Advice Slip
+3. Crie um banco de dados chamado `gerenciamento_tarefas`
 
-## Requisitos
+4. Importe o arquivo `database.sql` que esta na pasta do projeto
 
-- XAMPP instalado
-- PHP 7.4 ou superior
-- MySQL 5.7 ou superior
-- Extensao cURL habilitada no PHP
+5. Acesse o sistema em: http://localhost/duncker/testee
 
-## Instalacao
+## Como Usar
 
-1. Clone ou copie os arquivos para a pasta htdocs do XAMPP:
-```
-c:\xampp\htdocs\duncker\testee
-```
+### Primeiro Acesso
 
-2. Inicie o Apache e MySQL no painel do XAMPP
+1. Abra o sistema no navegador
+2. Clique em "cadastrar"
+3. Preencha seu nome, email e senha
+4. Clique em "cadastrar"
 
-3. Acesse o phpMyAdmin em http://localhost/phpmyadmin
+### Fazer Login
 
-4. Importe o arquivo database.sql ou execute o script SQL:
-```sql
-CREATE DATABASE IF NOT EXISTS gerenciamento_tarefas;
-USE gerenciamento_tarefas;
+1. Na pagina inicial clique em "login"
+2. Digite seu email e senha
+3. Clique em "entrar"
 
-CREATE TABLE usuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL
-);
+### Cadastrar uma Tarefa
 
-CREATE TABLE tarefas (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    idusuario INT NOT NULL,
-    descricao TEXT NOT NULL,
-    setor VARCHAR(100) NOT NULL,
-    prioridade ENUM('baixa', 'media', 'alta') NOT NULL,
-    status ENUM('afazer', 'fazendo', 'pronto') DEFAULT 'afazer' NOT NULL,
-    datacadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (idusuario) REFERENCES usuarios(id) ON DELETE CASCADE
-);
-```
+1. Apos fazer login, clique em "nova tarefa"
+2. Escreva a descricao da tarefa
+3. Digite o nome do setor
+4. Escolha a prioridade: baixa, media ou alta
+5. Clique em "cadastrar"
 
-5. Acesse o sistema em:
-```
-http://localhost/duncker/testee
-```
+### Ver suas Tarefas
 
-## Estrutura do Projeto
+1. Clique em "gerenciar tarefas"
+2. Voce vera 3 colunas:
+   - a fazer: tarefas que ainda nao comecaram
+   - fazendo: tarefas em andamento
+   - pronto: tarefas concluidas
 
-```
-testee/
-├── config/
-│   └── conexao.php          # Configuracao do banco de dados
-├── pages/
-│   ├── cadastrousuario.php  # Tela de cadastro de usuario
-│   ├── login.php            # Tela de login
-│   ├── logout.php           # Script de logout
-│   ├── cadastrotarefa.php   # Tela de cadastro e edicao de tarefas
-│   └── gerenciamento.php    # Tela principal do Kanban
-├── styles/
-│   └── estilo.css           # Estilos do sistema
-├── assets/                  # Pasta para imagens
-├── database.sql             # Script de criacao do banco
-├── index.php                # Pagina inicial
-└── README.md                # Documentacao
-```
+### Mudar o Status de uma Tarefa
 
-## Uso do Sistema
+1. Na tarefa, clique no menu de status
+2. Escolha o novo status
+3. Confirme a alteracao
+4. A tarefa vai aparecer na coluna correta
 
-### 1. Primeiro Acesso - Cadastro de Usuario
+### Editar uma Tarefa
 
-- Acesse a pagina inicial
-- Clique em "Cadastrar"
-- Preencha nome, email e senha
-- O email deve ser unico e valido
-- A senha e criptografada automaticamente
-- Apos cadastrar, faca o login
+1. Na tarefa, clique em "editar"
+2. Altere o que quiser
+3. Clique em "atualizar"
 
-### 2. Login
+### Excluir uma Tarefa
 
-- Na pagina inicial clique em "Login"
-- Informe email e senha cadastrados
-- Apos login sera redirecionado para o gerenciamento de tarefas
+1. Na tarefa, clique em "excluir"
+2. Confirme a exclusao
 
-### 3. Dashboard e Navegacao
+### Cadastrar Outro Usuario
 
-Apos o login, o usuario tem acesso a um menu de navegacao com:
-- Nova Tarefa: cadastrar novas tarefas
-- Gerenciar Tarefas: visualizar e gerenciar o quadro Kanban
-- Cadastrar Usuario: permite que usuarios logados cadastrem novos usuarios
-- Sair: encerrar a sessao
+1. Quando estiver logado, clique em "cadastrar usuario"
+2. Preencha os dados do novo usuario
+3. Clique em "cadastrar"
 
-### 4. Cadastro de Tarefas
+### Sair do Sistema
 
-- No menu, clique em "Nova Tarefa"
-- Preencha descricao, setor e prioridade
-- A tarefa sera criada com status "A Fazer"
-- Todos os campos sao obrigatorios
-- Apos cadastrar, a tarefa aparecera no gerenciamento
+1. Clique no botao "sair" no canto superior direito
 
-### 5. Gerenciamento de Tarefas (Quadro Kanban)
+## Cores das Prioridades
 
-- No menu, clique em "Gerenciar Tarefas"
-- Visualize suas tarefas organizadas em 3 colunas
-- A Fazer: tarefas pendentes
-- Fazendo: tarefas em andamento
-- Pronto: tarefas concluidas
-
-#### Acoes Disponiveis:
-
-- Alterar status: use o dropdown na tarefa e confirme
-- Editar: clique no botao "Editar" para modificar a tarefa
-- Excluir: clique no botao "Excluir" e confirme a exclusao
-
-### 6. Cadastro de Novos Usuarios (Usuario Logado)
-
-- Usuario logado pode cadastrar outros usuarios
-- No menu de navegacao, clique em "Cadastrar Usuario"
-- Preencha nome, email e senha do novo usuario
-- Util para adicionar membros da equipe ao sistema
-
-### 7. Sistema de Prioridades
-
-As tarefas tem indicador visual por prioridade:
-- Baixa: borda verde
-- Media: borda amarela
-- Alta: borda vermelha
-
-### 8. Integracao com API
-
-A pagina inicial exibe uma frase motivacional obtida da API Advice Slip, demonstrando integracao com servico externo.
-
-## Navegacao do Sistema
-
-### Usuario Nao Logado:
-- Pagina inicial com opcoes: Login e Cadastrar
-- Pode se cadastrar para criar conta
-- Pode fazer login com credenciais existentes
-
-### Usuario Logado:
-- Menu de navegacao sempre visivel nas telas internas
-- Opcoes: Nova Tarefa, Gerenciar Tarefas, Cadastrar Usuario
-- Informacoes do usuario e botao Sair no topo
-- Cada tela indica qual opcao esta ativa
-
-## Controle de Sessao
-
-- Apenas usuarios logados acessam as telas internas
-- Cada usuario visualiza apenas suas proprias tarefas
-- Sessao permanece ativa durante o uso
-- Use "Sair" no menu para encerrar a sessao
-- Usuario logado pode cadastrar novos usuarios no sistema
-
-## Seguranca
-
-- Senhas armazenadas com hash usando password_hash
-- Validacao de email no cadastro
-- Protecao contra SQL Injection usando PDO com prepared statements
-- Controle de sessao para acesso as paginas
-- Validacao de propriedade das tarefas
-
-## Configuracao do Banco
-
-O arquivo config/conexao.php usa as credenciais:
-- Host: localhost
-- Database: gerenciamento_tarefas
-- Usuario: root
-- Senha: root
-
-Se necessario, altere as credenciais no arquivo.
-
-## API Utilizada
-
-O sistema consome a API Advice Slip para exibir frases aleatorias:
-- URL: https://api.adviceslip.com/advice
-- Metodo: GET
-- Retorno: JSON com frase em ingles
-- Exibicao: pagina inicial do sistema
+- Verde: prioridade baixa
+- Amarelo: prioridade media
+- Vermelho: prioridade alta
 
 ## Observacoes
 
-- Sistema desenvolvido para ambiente de desenvolvimento XAMPP
-- Nao usar em producao sem ajustes de seguranca adicionais
-- CSS simplificado com cores solidas
-- Codigo sem comentarios conforme solicitado
-- Todas as divs e classes em portugues minusculo
-
-## Creditos
-
-Desenvolvido como projeto de gerenciamento de tarefas para industria alimenticia.
+- Cada usuario so ve suas proprias tarefas
+- E necessario estar logado para usar o sistema
+- As senhas sao criptografadas para seguranca
