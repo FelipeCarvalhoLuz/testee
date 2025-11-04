@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+}
+
+.containermenu {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    color: #000;
+    margin-bottom: 20px;
+    text-transform: lowercase;
+}
+
+h2 {
+    color: #000;
+    margin-bottom: 15px;
+    text-transform: lowercase;
+}
+
+p {
+    text-transform: lowercase;
+}
+
+.mensagem {
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.formgrupo {
+    margin-bottom: 15px;
+}
+
+.formgrupo label {
+    display: block;
+    margin-bottom: 5px;
+    color: #000;
+    font-weight: bold;
+    text-transform: lowercase;
+}
+
+.formgrupo input,
+.formgrupo textarea,
+.formgrupo select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.formgrupo textarea {
+    resize: vertical;
+}
+
+.botao {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 14px;
+    text-transform: lowercase;
+}
+
+.botao:hover {
+    background-color: #0056b3;
+}
+
+.botaosecundario {
+    background-color: #6c757d;
+}
+
+.botaosecundario:hover {
+    background-color: #545b62;
+}
+
+.botaoativo {
+    background-color: #0056b3;
+}
+
+.menunavegacao {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background-color: white;
+    padding: 15px;
+}
+
+.menuopcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.opcaomenu {
+    display: block;
+    padding: 30px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 18px;
+    text-transform: lowercase;
+}
+
+.opcaomenu:hover {
+    background-color: #0056b3;
+}
+
+.topogerenciamento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: white;
+    padding: 20px;
+}
+
+.infousuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.infousuario span {
+    text-transform: none;
+}
+
+.acoes {
+    margin-bottom: 20px;
+    background-color: white;
+    padding: 15px;
+}
+
+.kanban {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.coluna {
+    background-color: white;
+    padding: 15px;
+    min-height: 400px;
+}
+
+.colunaafazer {
+    border-top: 3px solid #dc3545;
+}
+
+.colunafazendo {
+    border-top: 3px solid #ffc107;
+}
+
+.colunapronto {
+    border-top: 3px solid #28a745;
+}
+
+.cartao {
+    background-color: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #ddd;
+}
+
+.cartao h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #000;
+    text-transform: none;
+}
+
+.cartao p {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.prioridadebaixa {
+    border-left-color: #28a745;
+}
+
+.prioridademedia {
+    border-left-color: #ffc107;
+}
+
+.prioridadealta {
+    border-left-color: #dc3545;
+}
+
+.forminline {
+    margin: 10px 0;
+}
+
+.forminline select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+}
+
+.acoesbotoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.botaopequeno {
+    flex: 1;
+    padding: 8px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 12px;
+    text-transform: lowercase;
+}
+
+.botaopequeno:hover {
+    background-color: #0056b3;
+}
+
+.botaoexcluir {
+    background-color: #dc3545;
+}
+
+.botaoexcluir:hover {
+    background-color: #c82333;
+}
+
+.apiinfo {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid #17a2b8;
+}
+
+.apiinfo h3 {
+    color: #17a2b8;
+    margin-bottom: 10px;
+    text-transform: lowercase;
+}
+
+@media (max-width: 768px) {
+    .kanban {
+        grid-template-columns: 1fr;
+    }
+    
+    .menuopcoes {
+        grid-template-columns: 1fr;
+    }
+}
